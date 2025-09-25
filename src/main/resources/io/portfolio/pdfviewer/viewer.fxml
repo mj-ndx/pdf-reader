@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="io.portfolio.pdfviewer.controller.ViewerController"
+      spacing="8">
+    <padding>
+        <Insets topRightBottomLeft="12"/>
+    </padding>
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Button text="Open" onAction="#onOpen" />
+        <Separator orientation="VERTICAL"/>
+        <Button fx:id="prevButton" text="⟨ Prev" onAction="#onPrev"/>
+        <Button fx:id="nextButton" text="Next ⟩" onAction="#onNext"/>
+        <Label text="Page:"/>
+        <TextField fx:id="pageInput" prefWidth="70" promptText="1" onAction="#onJump"/>
+        <Label fx:id="pageInfo" text="/ 0"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Zoom:"/>
+        <Slider fx:id="zoomSlider" min="0.5" max="2.0" value="1.0" blockIncrement="0.1" prefWidth="160"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" fitToHeight="true" VBox.vgrow="ALWAYS">
+        <content>
+            <StackPane alignment="CENTER">
+                <ImageView fx:id="imageView" preserveRatio="true" pickOnBounds="true"/>
+            </StackPane>
+        </content>
+    </ScrollPane>
+</VBox>
